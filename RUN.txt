@@ -1,0 +1,52 @@
+===================================================================
+  AI ESTIMATE INTELLIGENCE PLATFORM — QUICK RUN INSTRUCTIONS
+===================================================================
+
+This project consists of 3 microservices that work together:
+
+1. Python AI Engine      : http://127.0.0.1:8000
+2. Express Node.js Backend: http://localhost:5001/api
+3. React 19 Frontend Web  : http://localhost:5173
+
+-------------------------------------------------------------------
+STEP 1: START THE PYTHON AI ENGINE (Terminal 1)
+-------------------------------------------------------------------
+cd ai-model
+python3 -m uvicorn app.api:app --host 127.0.0.1 --port 8000 --reload
+
+Health Check URL  : http://127.0.0.1:8000/health
+FastAPI Swagger UI: http://127.0.0.1:8000/docs
+
+
+-------------------------------------------------------------------
+STEP 2: START THE EXPRESS BACKEND SERVER (Terminal 2)
+-------------------------------------------------------------------
+cd backend
+npm run dev
+
+Backend Base API: http://localhost:5001/api
+AI Proxy Endpoint: http://localhost:5001/api/ai/health
+
+
+-------------------------------------------------------------------
+STEP 3: START THE FRONTEND WEB APPLICATION (Terminal 3)
+-------------------------------------------------------------------
+cd frontend
+npm run dev
+
+Web Application URL: http://localhost:5173
+
+
+-------------------------------------------------------------------
+TESTING & VERIFICATION COMMANDS
+-------------------------------------------------------------------
+Run Python AI Unit Tests:
+  cd ai-model
+  python3 -m pytest tests/ -v
+
+Build Check Backend:
+  cd backend && npm run build
+
+Build Check Frontend:
+  cd frontend && npm run build
+===================================================================
